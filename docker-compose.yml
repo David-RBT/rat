@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./back-lidl-main
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - db  # Assuming there's a database, but not specified yet
+
+  frontend:
+    build:
+      context: ./Lidl-main
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+  # Add database if needed, e.g., PostgreSQL
+  # db:
+  #   image: postgres:13
+  #   environment:
+  #     POSTGRES_DB: lidl
+  #     POSTGRES_USER: user
+  #     POSTGRES_PASSWORD: password
+  #   ports:
+  #     - "5432:5432"

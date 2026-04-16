@@ -1,0 +1,55 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-overlay;
+  height: $nav-height;
+  background: $color-grey;
+  border-top: 1.5px solid $color-border;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.07);
+  border-radius: 18px 18px 0 0;
+
+  @include md {
+    display: none;
+  }
+
+  &__list {
+    @include flex-center;
+    justify-content: space-around;
+    height: 100%;
+    padding: 0 $space-2;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__item {
+    flex: 1;
+
+    a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: $space-2 $space-1;
+      text-decoration: none;
+      color: $color-secondary;
+      font-family: $font-family;
+      font-size: $font-size-xs;
+      font-weight: $font-weight-bold;
+      transition: color $transition;
+
+      &.active {
+        color: $color-primary;
+      }
+
+      &:hover:not(.active) {
+        color: $color-primary;
+        opacity: 0.8;
+      }
+    }
+  }
+}

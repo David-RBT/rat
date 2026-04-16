@@ -1,0 +1,164 @@
+@use 'sass:color';
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.product-card {
+  background: $color-grey;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: $space-3;
+  border: 1px solid lighten($color-primary, 30%);
+  transition: box-shadow $transition, transform $transition;
+
+  &:hover {
+    box-shadow: $shadow-md;
+    transform: translateY(-2px);
+  }
+
+  &__link {
+    display: block;
+    text-decoration: none;
+  }
+
+  &__name-link {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  &__image-wrapper {
+    position: relative;
+    background: #1a1200;
+    border-radius: $radius-md;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    margin-bottom: $space-3;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__badge {
+    position: absolute;
+    top: $space-3;
+    left: $space-3;
+    z-index: 1;
+    background: $color-primary;
+    color: $color-white;
+    font-family: $font-family;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    padding: $space-1 $space-3;
+    border-radius: $radius-full;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  &__body {
+    padding: 0 $space-2;
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    flex: 1;
+  }
+
+  &__subtitle {
+    display: block;
+    font-family: $font-family;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  &__name {
+    font-family: $font-family;
+    font-size: $font-size-md;
+    font-weight: $font-weight-bold;
+    color: $color-secondary;
+    line-height: $line-height-tight;
+    margin: 0;
+    min-height: 0;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  &__description {
+    font-family: $font-family;
+    font-size: $font-size-sm;
+    color: $color-muted;
+    line-height: $line-height-normal;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__footer {
+    @include flex-between;
+    margin-top: auto;
+    padding-top: $space-3;
+  }
+
+  &__price-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  &__price {
+    font-family: $font-family;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-secondary;
+
+    &--original {
+      font-family: $font-family;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-regular;
+      color: $color-muted;
+      text-decoration: line-through;
+    }
+
+    &--promo {
+      color: $color-secondary;
+    }
+  }
+
+  &__add {
+    @include flex-center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: $radius-full;
+    background: $color-secondary;
+    color: $color-white;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background $transition, transform $transition;
+
+    &:hover {
+      background: darken($color-secondary, 10%);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}
